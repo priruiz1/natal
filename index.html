@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magia do Natal</title>
+    <!-- Carregando Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Configuração de fontes */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Fundo claro para contraste */
+        }
+        /* Estilos personalizados para o Natal */
+        .christmas-bg {
+            background-image: linear-gradient(180deg, #d32f2f 0%, #a31515 100%); /* Vermelho forte */
+        }
+        .christmas-gradient {
+            background-image: linear-gradient(to right, #f59e0b, #fbbf24, #f59e0b); /* Dourado */
+        }
+        .text-green-800-shadow {
+             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        /* Efeito de navegação */
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .active-link {
+            background-color: rgba(255, 255, 255, 0.3);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Configuração do Tailwind para cores personalizadas de Natal -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'christmas-red': '#D32F2F',
+                        'christmas-green': '#388E3C',
+                        'christmas-gold': '#FFD700',
+                        'christmas-dark-green': '#1B5E20',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Cabeçalho e Menu de Navegação -->
+    <header class="christmas-bg shadow-xl p-4 md:p-6 sticky top-0 z-10">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            
+            <!-- Título Principal -->
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight text-green-800-shadow">
+                    Magia do Natal
+                </h1>
+                <p class="text-lg md:text-xl text-christmas-gold mt-1 font-medium">
+                    Seu guia completo para a época mais festiva do ano.
+                </p>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <nav class="w-full md:w-auto">
+                <ul id="main-nav" class="flex flex-wrap justify-center md:justify-end space-x-2 md:space-x-4">
+                    <li>
+                        <button onclick="changePage('home')" id="nav-home" class="nav-link active-link text-white text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-md">
+                            Início
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="changePage('products')" id="nav-products" class="nav-link text-white text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-md">
+                            Produtos Natalinos
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="changePage('phrases')" id="nav-phrases" class="nav-link text-white text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-md">
+                            Frases Natalinas
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="changePage('curiosities')" id="nav-curiosities" class="nav-link text-white text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-md">
+                            Curiosidades Natalinas
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Área Principal de Conteúdo -->
+    <main id="content-area" class="flex-grow container mx-auto p-4 md:p-8">
+        <!-- O conteúdo será injetado aqui pelo JavaScript -->
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-christmas-dark-green text-white text-center p-4 mt-8 shadow-inner">
+        <p class="text-sm">&copy; 2025 Magia do Natal. Feito com espírito festivo.</p>
+    </footer>
+
+    <script>
+        // Variável global para armazenar a página atual
+        let currentPage = 'home';
+        const contentArea = document.getElementById('content-area');
+
+        // Função para renderizar a Home Page
+        function renderHome() {
+            return `
+                <section class="text-center py-12 md:py-20 bg-white rounded-xl shadow-2xl p-6">
+                    <h2 class="text-4xl font-extrabold text-christmas-red mb-4">Bem-vindo à Melhor Época do Ano!</h2>
+                    <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                        O Natal é mais do que presentes e luzes; é um tempo de união, esperança e alegria. Navegue pelo nosso site para encontrar ideias de presentes, a frase perfeita para seu cartão, e fatos fascinantes sobre a história e as tradições natalinas. Que a magia desta época encha seu coração!
+                    </p>
+                    <div class="mt-8 flex justify-center">
+                        <!-- COMENTÁRIO: Substitua o 'src' abaixo pelo URL da imagem real que deseja usar na página inicial. -->
+                        <img src="data:image/jpeg;base64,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" alt="Árvore de Natal festiva" class="rounded-lg shadow-lg max-w-full h-auto">
+                    </div>
+                </section>
+            `;
+        }
+
+        // Função para renderizar a página de Produtos Natalinos
+        function renderProducts() {
+            // NOTE: Substitua os URLs 'placehold.co' abaixo pelos links reais das 
+            // imagens dos seus 8 produtos.
+            const products = [
+                { name: "Guirlanda Clássica", desc: "Perfeita para a porta de entrada.Feita com pinhas e laços vermelhos.", price: "R$ 89,90", image: 
+                 "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTNgN626JinsMFpwb6rA-v9zJKpiRjn_6N5-KBLNlkQcmq1hRteJHX6C1iyhDtkSmEEJgDTqUtuX_2dqXYFRcTDHhtFPfRLEcYQ-_cNXTxpRS9CgbK5cgpveA" },
+                { name: "Conjunto de Bolas Douradas", desc: "12 unidades em tom ouro fosco e brilhante para sua árvore.", price: "R$ 45,50", image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR2FsRQPM7AzUKVNvjn3QAm1lsLTpGRi6JNVJUHXNLeBt7Ay1BtAnnkgirYEHpxDbAT1qtK-ahz30gN6oTDEQbEemOIngEs1Dfaq62iONSaClzJRI_SD_RJhg" },
+                { name: "Velas Aromáticas", desc: "Aroma de pinho e canela. Cria um ambiente acolhedor e festivo.", price: "R$ 35,00", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWRD1LXlmFAnT9StXUDBAcmig8dNTFNvBgkg&s" },
+                { name: "Luzes Pisca-Pisca LED", desc: "50 metros de luzes brancas quentes, ideal para jardins ou grandes árvores.", price: "R$ 120,00", image: "data:image/jpeg;base64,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" },
+                { name: "Boneco de Neve Decorativo", desc: "Estatueta de porcelana fria com gorro e cachecol.", price: "R$ 65,90", image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ13UoQvsGzyGhmbBuHrXDEV-EFuttNbzrQm1WMe8HMhvIlRHotKPH1FnYB7pENZkhLuwUmWI8ZvmDzdpFyuD7X6sC_AGgBWhTLdaNrsRN4OJu86LiwmFXq" },
+                { name: "Meias Decorativas", desc: "Kit com 4 meias grandes para a lareira, com bordados natalinos.", price: "R$ 55,00", image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTDtkNbI9bAuJQaEDpEB0uZeR3S9I7CThdM8kMl3m2XfFqKiYWOMDjXLSivuLUVFZk-AoegL5ugLQjlgTVY95G_8sBXlDQI8S-wgC-CxJ3eurzT_Folol_H" },
+                { name: "Jogo Americano Natalino", desc: "6 peças em tecido xadrez vermelho e verde, à prova de manchas.", price: "R$ 99,00", image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTxgRno18cFlfLU6TtIFIMxQHd7qAWzZ6Uu-rTf77mz8HpBSefhaciLTKtfr2r_YueoY0h6E5vnfAKDvOut6GCqD5MmDkqqsqrT3KFuL6o&usqp=CAc" },
+                { name: "Caixa de Biscoitos Decorados", desc: "Seleção gourmet de biscoitos de gengibre e canela.", price: "R$ 49,90", image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQAyP495g-erXlIyWVoglwlVmle3l-XipyL33Fjy8DQUAwwXkRnHHyEOWr4WESFgAWZHw_CPyjv1z_yfc3IgDhY2ntNOKp-mo-rYzaI-vQYquP9lq1MwJCc0Q" }
+            ];
+
+            return `
+                <h2 class="text-3xl font-bold text-christmas-dark-green mb-6 border-b-2 border-christmas-red pb-2">Produtos Natalinos</h2>
+                <!-- Ajustei o layout para 4 colunas em telas grandes, ideal para 8 produtos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    ${products.map(p => `
+                        <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden">
+                            <!-- COMENTÁRIO: Substitua o 'src' abaixo pelo URL da imagem real do produto. -->
+                            <img src="${p.image}" alt="" class="w-full h-32 object-cover rounded-t-xl bg-gray-100">
+                            <div class="p-5">
+                                <h3 class="text-xl font-semibold text-christmas-red">${p.name}</h3>
+                                <p class="text-gray-600 mt-2">${p.desc}</p>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-christmas-dark-green">${p.price}</span>
+                                    <button class="bg-christmas-red text-white font-bold py-2 px-4 rounded-full hover:bg-red-700 transition duration-300 shadow-md">
+                                        Ver Detalhes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <p class="text-center text-gray-500 mt-8">Estes são apenas exemplos! Encontre muito mais em lojas parceiras.</p>
+            `;
+        }
+
+        // Função para renderizar a página de Frases Natalinas
+        function renderPhrases() {
+            // Estrutura das frases:
+            // type: 'quote' para citações gerais/divertidas.
+            // type: 'song' para letras de músicas (requer original, translation e song).
+            const phrases = [
+                // 1. Citação Clássica (Manter)
+                { text: "O Natal não é um momento nem uma estação, mas sim um estado de espírito.", author: "Calvin Coolidge", type: "quote" },
+                // 2. MÚSICA - Jingle Bells (Divertida)
+                { 
+                    original: "Jingle bells, jingle bells, jingle all the way.", 
+                    translation: "Sinos tilintam, sinos tilintam, tilintando o caminho todo.", 
+                    song: "Jingle Bells",
+                    type: "song"
+                },
+                // 3. DIVERTIDA
+                { text: "Eu só quero comer e cochilar até o próximo Natal. E não lavar a louça.", author: "Um Elfo Cansado", type: "quote" },
+                // 4. MÚSICA - All I Want for Christmas Is You
+                { 
+                    original: "All I want for Christmas is you.", 
+                    translation: "Tudo o que eu quero de Natal é você.", 
+                    song: "All I Want for Christmas Is You (Mariah Carey)",
+                    type: "song"
+                },
+                // 5. Família (Manter)
+                { text: "Melhor do que todos os presentes embaixo da árvore de Natal é a presença de uma família feliz ao redor dela.", author: "Burton Hills", type: "quote" },
+                // 6. MÚSICA - Santa Claus Is Comin' to Town
+                { 
+                    original: "He's making a list and checking it twice; Gonna find out who's naughty or nice.", 
+                    translation: "Ele está fazendo uma lista e verificando duas vezes; Vai descobrir quem é travesso ou legal.", 
+                    song: "Santa Claus Is Comin' to Town",
+                    type: "song"
+                },
+                // 7. DIVERTIDA
+                { text: "Não se preocupe com a gordura do Natal. É energia extra para o ano novo.", author: "Seu Estômago", type: "quote" },
+                // 8. MÚSICA - Bate o Sino (Nacional)
+                { text: "Bate o sino pequenino, sino de Belém. Já nasceu Deus menino para o nosso bem.", author: "Canção de Natal (Bate o Sino)", type: "quote" },
+                // 9. Desejo de Paz (Manter)
+                { text: "Que a paz e a harmonia do Natal invadam sua casa e seu coração.", author: "Desconhecido", type: "quote" },
+                // 10. MÚSICA - Last Christmas
+                { 
+                    original: "Last Christmas, I gave you my heart, but the very next day you gave it away.", 
+                    translation: "No último Natal, eu te dei meu coração, mas logo no dia seguinte você o deu a outra pessoa.", 
+                    song: "Last Christmas (Wham!)",
+                    type: "song"
+                }
+            ];
+
+            return `
+                <h2 class="text-3xl font-bold text-christmas-dark-green mb-6 border-b-2 border-christmas-red pb-2">Frases Natalinas Inspiradoras e Divertidas</h2>
+                <div class="space-y-6">
+                    ${phrases.map(p => {
+                        if (p.type === 'song') {
+                            // Formato especial para músicas (Original, Tradução, Música)
+                            return `
+                                <blockquote class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-christmas-gold">
+                                    <p class="text-xl italic text-gray-800 font-bold mb-2">
+                                        <span class="text-christmas-red">Original:</span> "${p.original}"
+                                    </p>
+                                    <p class="text-lg text-gray-600">
+                                        <span class="text-christmas-dark-green">Tradução:</span> "${p.translation}"
+                                    </p>
+                                    <footer class="mt-3 text-right font-medium text-christmas-red">
+                                        - Música: ${p.song}
+                                    </footer>
+                                </blockquote>
+                            `;
+                        } else {
+                            // Formato padrão para citações/frases divertidas
+                            return `
+                                <blockquote class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-christmas-gold">
+                                    <p class="text-xl italic text-gray-800">"${p.text}"</p>
+                                    <footer class="mt-3 text-right font-medium text-christmas-red">- ${p.author}</footer>
+                                </blockquote>
+                            `;
+                        }
+                    }).join('')}
+                </div>
+                <p class="text-center text-gray-500 mt-8">Use a frase ideal para desejar Feliz Natal em seus cartões!</p>
+            `;
+        }
+
+        // Função para renderizar a página de Curiosidades Natalinas
+        function renderCuriosities() {
+            // 5 Curiosidades divertidas e engraçadas sobre o Natal, conforme solicitado.
+            const curiosities = [
+                "Se Papai Noel fosse real, ele teria que visitar cerca de 822 casas por segundo na Véspera de Natal para entregar todos os presentes.",
+                "As renas do Papai Noel que são desenhadas com chifres são, na verdade, fêmeas! Os machos geralmente perdem os chifres no inverno, enquanto as fêmeas os mantêm.",
+                "Originalmente, pendurar meias na lareira era para secá-las, mas aí São Nicolau apareceu e as encheu de moedas. Não tente isso em casa (a parte de secar as meias).",
+                "O 'bom velhinho' tem nomes hilários ao redor do mundo, incluindo 'Sinterklaas' na Holanda e 'Christkind' na Alemanha (que significa 'Criança de Cristo').",
+                "A tradição de trocar presentes remonta aos tempos antigos. O problema é que, na época, ninguém tinha que fingir que amava a blusa de tricô da tia-avó."
+            ];
+
+            return `
+                <h2 class="text-3xl font-bold text-christmas-dark-green mb-6 border-b-2 border-christmas-red pb-2">Curiosidades Hilárias e Fatos Engraçados</h2>
+                <ul class="list-none space-y-4">
+                    ${curiosities.map((c, index) => `
+                        <li class="bg-white p-4 rounded-lg shadow-md flex items-start">
+                            <span class="text-2xl font-extrabold text-christmas-gold mr-3 mt-1">${index + 1}.</span>
+                            <p class="text-gray-700">${c}</p>
+                        </li>
+                    `).join('')}
+                </ul>
+                <p class="text-center text-gray-500 mt-8">Fatos inesperados para dar boas risadas na ceia!</p>
+            `;
+        }
+
+        // Mapeamento de rotas e funções de renderização
+        const routes = {
+            'home': renderHome,
+            'products': renderProducts,
+            'phrases': renderPhrases,
+            'curiosities': renderCuriosities
+        };
+
+        // Função principal para mudar o conteúdo da página
+        function changePage(page) {
+            if (page === currentPage) return; // Não faz nada se for a mesma página
+
+            // 1. Renderiza o novo conteúdo
+            const renderFunction = routes[page];
+            if (renderFunction) {
+                contentArea.innerHTML = renderFunction();
+                currentPage = page;
+                
+                // 2. Atualiza os botões de navegação
+                document.querySelectorAll('#main-nav button').forEach(button => {
+                    button.classList.remove('active-link');
+                });
+                document.getElementById(`nav-${page}`).classList.add('active-link');
+            } else {
+                contentArea.innerHTML = `<div class="text-center p-10"><h2 class="text-3xl text-red-600">Página não encontrada!</h2></div>`;
+            }
+            
+            // 3. Rola para o topo da área de conteúdo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Inicialização: Renderiza a página inicial ao carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            changePage('home');
+        });
+    </script>
+</body>
+</html>
